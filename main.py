@@ -6,10 +6,12 @@ import os
 import secrets
 import sys
 import tkinter as tk
+import webbrowser
 from tkinter import messagebox, ttk
 
 APP_TITLE = "随机生成用户名和密码"
 VERSION = "1.0"
+AUTHOR_URL = "https://wangmanager.com/server-security/random-credential-generator/"
 
 GROUPS = [
     ("lower", "英文小写字母 (a-z)", "abcdefghijklmnopqrstuvwxyz", "英文小写字母"),
@@ -109,8 +111,8 @@ class App:
         self.status = tk.StringVar()
 
         root.title(APP_TITLE)
-        root.geometry("780x500+260+160")
-        root.minsize(720, 480)
+        root.geometry("780x530+260+140")
+        root.minsize(720, 510)
         self.style = ttk.Style()
         if "clam" in self.style.theme_names():
             self.style.theme_use("clam")
@@ -153,6 +155,11 @@ class App:
 
         ttk.Button(main, text="一键生成", style="Go.TButton", command=self.generate_all).pack(pady=(16, 8))
         ttk.Label(main, textvariable=self.status, foreground="#237804").pack()
+        footer = tk.Label(main, text="作者地址：" + AUTHOR_URL, fg="#0563C1",
+                          cursor="hand2", bg="#dcdad5",
+                          font=("Microsoft YaHei UI", 9, "underline"))
+        footer.pack(pady=(8, 0))
+        footer.bind("<Button-1>", lambda _: self.open_author_site())
 
     @staticmethod
     def checkbutton(parent, text, variable):
@@ -249,6 +256,10 @@ class App:
             self.status.set("密码已刷新")
         except (ValueError, tk.TclError) as exc:
             messagebox.showwarning(APP_TITLE, str(exc))
+
+    @staticmethod
+    def open_author_site():
+        webbrowser.open(AUTHOR_URL)
 
     def copy(self, value):
         if not value:

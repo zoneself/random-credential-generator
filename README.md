@@ -55,3 +55,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed \
 | `app.ico` | 软件图标（含 16 ~ 256 多种尺寸） |
 | `preview.png` | 界面预览图 |
 | `dist/随机生成用户名和密码.exe` | 已打包的可执行文件 |
+
+## 作者地址
+
+[wangmanager.com/server-security/random-credential-generator](https://wangmanager.com/server-security/random-credential-generator/)
